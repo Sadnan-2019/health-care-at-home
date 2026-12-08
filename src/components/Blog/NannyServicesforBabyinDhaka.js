@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 
 const NannyServicesforBabyinDhaka = () => {
        const keyFactors = [
@@ -116,43 +117,139 @@ const NannyServicesforBabyinDhaka = () => {
     },
   ];
 
-   const babyCareActivities = [
-    'Feeding, bathing and diaper changing.',
-    'Sleep routines, hygiene, playtime and child supervision.',
-  ];
+  const CHILD_CARE_ACTIVITIES = [
+  'Feeding, bathing and diaper changing.',
+  'Sleep routines, hygiene, playtime and child supervision.',
+];
 
-  const gbpAddress = {
-    businessName: 'HealthCare at Home Bangladesh',
-    streetAddress: 'House 11, Road 108, Gulshan-2, Dhaka-1212, Bangladesh',
-    flatOrSuite: 'House-11, Rd 108, Flat No: 403, Gulshan 2, Dhaka 1212',
-    area: 'Gulshan 2, Dhaka 1212',
-    phones: ['01619-848555', '01779-848555'],
-    hours: '24/7 days Open',
+const CONTACT_PHONES = [
+  { label: '01619-848555', tel: '+8801619848555' },
+  { label: '01779-848555', tel: '+8801779848555' },
+];
+
+
+const GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=House+11,+Road+108,+Gulshan-2,+Dhaka-1212,+Bangladesh';
+
+ 
+ const pageTitle =
+    'Nanny Services for Baby in Dhaka: What Parents Should Know Before Hiring';
+  const pageDescription =
+    'Looking for organised baby care and nanny services at home in Dhaka? Explore Healthcare at Home Bangladesh (HCAH) for newborn, infant, toddler childcare, and home nursing support.';
+  const canonicalUrl =
+    'https://hcah.mrg.com.bd/nanny-services-for-baby-in-dhaka';
+  const featuredImage =
+    'https://hcah.mrg.com.bd/static/media/baby-grooming.687b100514b0b5268445.jpg';
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pageTitle,
+    description: pageDescription,
+    image: featuredImage,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    author: {
+      '@type': 'Organization',
+      name: 'Healthcare at Home Bangladesh',
+      url: 'https://hcah.mrg.com.bd/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Healthcare at Home Bangladesh',
+      url: 'https://hcah.mrg.com.bd/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://hcah.mrg.com.bd/logo.png',
+      },
+    },
+    datePublished: '2026-12-09',
+    dateModified: '2026-12-09',
+  };
+ const FAQ_ITEMS = [
+  {
+    question: 'Can parents hire a nanny specifically for newborn care?',
+    answer:
+      "Yes. Parents can hire a nanny specifically for newborn care. However, they should check whether the candidate has previous newborn-care experience and understands feeding instructions, hygiene and safe sleeping practices. Discuss the baby's daily routine and expectations before confirming the arrangement.",
+  },
+  {
+    question:
+      'How long should parents supervise a nanny before leaving their baby in her care?',
+    answer:
+      'There is no fixed timeframe for every family. Start with supervised introductions while you observe how the nanny interacts with your baby. Arrange a mutually agreed trial period and gradually assess whether the nanny can follow instructions and manage daily childcare responsibilities.',
+  },
+  {
+    question: 'Should a nanny be allowed to take a baby outside the home?',
+    answer:
+      'A nanny should only take a baby outside with parental permission. Parents should agree on the destination, transport arrangements, timing and expected duration. For younger babies, consider weather conditions, travel safety and whether the outing is necessary.',
+  },
+  {
+    question:
+      'What should parents do if a nanny does not follow childcare instructions?',
+    answer:
+      "First, discuss the concern calmly and explain which instructions were not followed. Clarify expectations and provide written guidance if necessary. If the behaviour puts the baby's safety at risk or continues despite discussion, reconsider the childcare arrangement.",
+  },
+  {
+    question:
+      'Can parents change the agreed responsibilities after hiring a nanny?',
+    answer:
+      "Yes. Parents can discuss changes when their baby's needs or family schedule changes. However, both parties should agree before introducing additional duties or changing working hours. Any changes to responsibilities, payment, holidays or overtime should be clearly documented to avoid misunderstandings.",
+  },
+];
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 
-  const MapPinIcon = ({ className = 'w-5 h-5' }) => (
-    <svg
-      className={className}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden="true"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-      />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-    </svg>
-  );
+ 
+
      return (
           <div>
+            <Helmet>
+      {/* Standard Search Meta Tags */}
+      <title>{pageTitle}</title>
+      <meta name="description" content={pageDescription} />
+      <meta
+        name="keywords"
+        content="nanny services for baby in dhaka, baby care service Dhaka, home nanny Dhaka, newborn care nanny Dhaka, part time nanny Dhaka, full time nanny Dhaka, overnight baby care Dhaka, infant caregiver Dhaka, Healthcare at Home Bangladesh"
+      />
+
+      {/* Canonical Link */}
+      <link rel="canonical" href={canonicalUrl} />
+
+      {/* Open Graph / Facebook */}
+      <meta property="og:type" content="article" />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={pageDescription} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={featuredImage} />
+      <meta property="og:site_name" content="Health Care at Home Bangladesh" />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={pageDescription} />
+      <meta name="twitter:image" content={featuredImage} />
+
+      {/* Structured Data Scripts */}
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+    </Helmet>
+
+            <div className="max-w-3xl mx-auto px-4 py-8 font-sans text-slate-900 leading-relaxed">
+              <h1 className="text-3xl text-center sm:text-4xl font-bold tracking-tight mb-6">
+Nanny Services for Baby in Dhaka: What Parents Should Know Before Hiring       </h1>
+            </div>
                <section className="bg-white py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
       <div className="max-w-4xl mx-auto">
         {/* Lead Paragraph */}
@@ -650,147 +747,212 @@ const NannyServicesforBabyinDhaka = () => {
       </div>
     </section>
     
-     <section className="bg-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
-      <div className="max-w-4xl mx-auto">
-        {/* Main Section Heading (H2) */}
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-5">
+   <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 bg-white text-slate-800">
+      {/* Main Title & Intro */}
+      <header className="mb-8 border-b border-slate-200 pb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 leading-snug">
           Healthcare at Home Bangladesh: Baby Care at Home in Dhaka
-        </h2>
+        </h1>
+        <p className="text-slate-700 leading-relaxed">
+          Parents looking for organised healthcare and childcare support at home in Dhaka can also explore{' '}
+          <a
+            href="https://hcah.mrg.com.bd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+          >
+            Healthcare at Home Bangladesh
+          </a>{' '}
+          (HCAH). Its services cover different family needs, including{' '}
+          <a
+            href="https://hcah.mrg.com.bd/nanycare"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+          >
+            baby home care
+          </a>
+          , caregiver support at home, medical caregiver services, medical assistants, home nursing by Diploma and BSc-qualified nurses, and home physiotherapy. These services allow families to explore different types of professional support at home, depending on their care requirements.
+        </p>
+      </header>
 
-        {/* Intro Paragraph */}
-        <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-10">
-          Parents looking for organised healthcare and childcare support at home in Dhaka can also
-          explore <strong className="font-semibold text-slate-900">Healthcare at Home Bangladesh (HCAH)</strong>. Its services cover different family needs, including baby home care, caregiver support at home, medical caregiver services, medical assistants, home nursing by Diploma and BSc-qualified nurses, and home physiotherapy. These services allow families to explore different types of professional support at home, depending on their care requirements.
+      {/* About Healthcare at Home Bangladesh */}
+      <section className="mb-8 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          About Healthcare at Home Bangladesh
+        </h2>
+        <p className="text-slate-700 leading-relaxed">
+          Healthcare at Home Bangladesh (HCAH) operates from Gulshan-2, Dhaka, providing home-based support for families with different care needs. Its services bring together childcare, personal care and healthcare assistance, covering both everyday support and more specialised requirements.
+        </p>
+        <p className="text-slate-700 leading-relaxed">
+          Through its range of services, families can explore assistance from caregivers, medical caregivers, medical assistants, Diploma and BSc-qualified nurses, and physiotherapists.
+        </p>
+        <p className="text-slate-700 leading-relaxed">
+          For parents considering nanny services, HCAH also provides a dedicated baby-care option for families looking for assistance with newborns, infants, toddlers and young children.
+        </p>
+      </section>
+
+      {/* Exploring Baby Care Support Through HCAH */}
+      <section className="mb-8 bg-slate-50 border border-slate-200 rounded-xl p-6 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          Exploring Baby Care Support Through HCAH
+        </h2>
+        <p className="text-slate-700 leading-relaxed">
+          According to its website, HCAH offers nanny care for newborns, infants, toddlers and young children. The service covers everyday childcare activities, including:
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-slate-700">
+          {CHILD_CARE_ACTIVITIES.map((activity) => (
+            <li key={activity}>{activity}</li>
+          ))}
+        </ul>
+        <p className="text-slate-700 leading-relaxed">
+          Parents should discuss their child&apos;s age and specific requirements with the HCAH team before arranging a service. It is also important to confirm the assigned nanny&apos;s experience, responsibilities, working hours, availability and current charges.
+        </p>
+        <p className="text-slate-700 leading-relaxed">
+          Looking for baby-care assistance at home?{' '}
+          <a
+            href="https://hcah.mrg.com.bd/nanycare"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+          >
+            Explore Healthcare at Home Bangladesh&apos;s baby-care service
+          </a>{' '}
+          to learn more about the available support.
+        </p>
+      </section>
+
+      {/* How to Contact Healthcare at Home Bangladesh */}
+      <section className="border border-slate-200 rounded-xl p-6 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          How to Contact Healthcare at Home Bangladesh
+        </h2>
+        <p className="text-slate-700 leading-relaxed">
+          Families interested in baby-care assistance can contact HCAH directly to discuss their requirements.
         </p>
 
-        {/* Subsection 1: About Healthcare at Home Bangladesh */}
-        <div className="mb-10">
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-            About Healthcare at Home Bangladesh
-          </h3>
-          <div className="space-y-4 text-base text-slate-700 leading-relaxed">
-            <p className="flex items-start gap-2">
-              <MapPinIcon className="w-5 h-5 text-teal-600 flex-shrink-0 mt-1" />
-              <span>
-                Healthcare at Home Bangladesh (HCAH) operates from Gulshan-2, Dhaka, providing
-                home-based support for families with different care needs. Its services bring
-                together childcare, personal care and healthcare assistance, covering both everyday
-                support and more specialised requirements.
-              </span>
-            </p>
-            <p>
-              Through its range of services, families can explore assistance from caregivers,
-              medical caregivers, medical assistants, Diploma and BSc-qualified nurses, and
-              physiotherapists.
-            </p>
-            <p>
-              For parents considering nanny services, HCAH also provides a dedicated baby-care
-              option for families looking for assistance with newborns, infants, toddlers and young
-              children.
-            </p>
-          </div>
-        </div>
-
-        {/* Subsection 2: Exploring Baby Care Support Through HCAH */}
-        <div className="mb-10 p-6 sm:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/80">
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-            Exploring Baby Care Support Through HCAH
-          </h3>
-          <p className="text-base text-slate-700 leading-relaxed mb-4">
-            According to its website, HCAH offers nanny care for newborns, infants, toddlers and
-            young children. The service covers everyday childcare activities, including:
+        <div className="space-y-2.5 text-slate-700 border-t border-b border-slate-100 py-4">
+          <p>
+            <span className="font-semibold text-slate-900">Website:</span>{' '}
+            <a
+              href="https://hcah.mrg.com.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+            >
+              Healthcare at Home Bangladesh
+            </a>
           </p>
 
-          <ul className="space-y-2.5 mb-5 text-slate-700 text-sm sm:text-base">
-            {babyCareActivities.map((activity) => (
-              <li key={activity} className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-teal-600 mt-2 flex-shrink-0" />
-                <span>{activity}</span>
-              </li>
+          <p className="flex items-center gap-2">
+            <span className="font-semibold text-slate-900">Location:</span>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 shrink-0"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              Go to Map Address
+            </a>
+          </p>
+
+          <p>
+            <span className="font-semibold text-slate-900">Phone:</span>{' '}
+            {CONTACT_PHONES.map((phone, index) => (
+              <React.Fragment key={phone.tel}>
+                <a href={`tel:${phone.tel}`} className="hover:text-teal-600">
+                  {phone.label}
+                </a>
+                {index < CONTACT_PHONES.length - 1 && ' / '}
+              </React.Fragment>
             ))}
-          </ul>
-
-          <p className="text-base text-slate-700 leading-relaxed mb-5">
-            Parents should discuss their child&apos;s age and specific requirements with the HCAH
-            team before arranging a service. It is also important to confirm the assigned
-            nanny&apos;s experience, responsibilities, working hours, availability and current
-            charges.
           </p>
-
-          <div className="p-4 sm:p-5 rounded-xl bg-teal-50/90 border-l-4 border-teal-600 text-slate-800">
-            <p className="text-sm sm:text-base font-medium leading-relaxed">
-              Looking for baby-care assistance at home? Explore Healthcare at Home
-              Bangladesh&apos;s baby-care service to learn more about the available support.
-            </p>
-          </div>
         </div>
 
-        {/* Subsection 3: How to Contact Healthcare at Home Bangladesh */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white border-2 border-teal-600/20 shadow-2xs">
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-            How to Contact Healthcare at Home Bangladesh
-          </h3>
-          <p className="text-base text-slate-700 leading-relaxed mb-6">
-            Families interested in baby-care assistance can contact HCAH directly to discuss their
-            requirements.
-          </p>
+        <p className="text-slate-700 leading-relaxed">
+          Contact the team to confirm service details and discuss a suitable arrangement for your family.
+        </p>
+      </section>
+    </article>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm sm:text-base">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-              <dt className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">
-                Website
-              </dt>
-              <dd className="font-semibold text-slate-900">Healthcare at Home Bangladesh</dd>
-            </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-              <dt className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1 flex items-center gap-1.5">
-                <MapPinIcon className="w-4 h-4 text-teal-600 flex-shrink-0" />
-                <span>Address</span>
-              </dt>
-              <dd className="font-semibold text-slate-900">{gbpAddress.streetAddress}</dd>
-            </div>
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12 bg-white text-slate-800">
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+          Conclusion: Make an Informed Decision Before Hiring a Nanny
+        </h2>
+        <p className="text-slate-700 leading-relaxed">
+          Choosing the right nanny requires careful consideration of experience, communication, reliability and safety. Before hiring, make sure the responsibilities, working hours and payment arrangements are clearly agreed upon. Most importantly, choose childcare based on your baby&apos;s age, daily routine and individual needs rather than availability or cost alone.
+        </p>
+        <p className="text-slate-700 leading-relaxed">
+          If you need additional support at home,{' '}
+          <a
+            href="https://hcah.mrg.com.bd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+          >
+            Healthcare at Home Bangladesh
+          </a>{' '}
+          (HCAH) also offers baby-care assistance alongside other home healthcare services. You can explore{' '}
+          <a
+            href="https://hcah.mrg.com.bd/nanycare"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-teal-600 hover:text-teal-700 underline underline-offset-2 font-medium"
+          >
+            HCAH&apos;s baby-care service
+          </a>{' '}
+          to learn more and discuss a suitable arrangement for your family.
+        </p>
+      </div>
+    </section>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2">
-              <dt className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">
-                Phone
-              </dt>
-              <dd className="font-semibold text-slate-900">
-                {gbpAddress.phones.join(' / ')}
-              </dd>
-            </div>
-          </dl>
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12 bg-white text-slate-800">
+      <div className="border-t border-slate-200 pt-8">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6">
+          Frequently Asked Questions (FAQs)
+        </h2>
 
-          {/* Google Business Profile & Exact Map Location Block */}
-          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
-            <div className="flex items-start gap-3">
-              <span className="p-2 rounded-lg bg-teal-100 text-teal-700 flex-shrink-0 mt-0.5">
-                <MapPinIcon className="w-5 h-5" />
-              </span>
-              <div className="space-y-1.5 text-sm text-slate-700">
-                <p className="font-bold text-slate-900 text-base">
-                  Google Business Profile Address
-                </p>
-                <p>
-                  <strong className="font-semibold text-slate-900">Business Name:</strong>{' '}
-                  {gbpAddress.businessName}
-                </p>
-                <p>
-                  <strong className="font-semibold text-slate-900">Google Business Address:</strong>{' '}
-                  {gbpAddress.streetAddress} ({gbpAddress.flatOrSuite})
-                </p>
-                <p>
-                  <strong className="font-semibold text-slate-900">Area / Location Pin:</strong>{' '}
-                  {gbpAddress.area} &middot; {gbpAddress.hours}
-                </p>
+        <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+          {FAQ_ITEMS.map((item,  ) => {
+          
+
+            return (
+              <div key={item.question} className="bg-white">
+                <button
+                  type="button"
+            
+               
+                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50 transition-colors"
+                >
+                  <span className="font-semibold text-slate-900 leading-snug">
+                    {item.question}
+                  </span>
+                  
+                </button>
+
+               
+                  <div className="px-5 pb-4 pt-1 text-slate-700 leading-relaxed bg-slate-50/60">
+                    <p>{item.answer}</p>
+                  </div>
+             
               </div>
-            </div>
-          </div>
-
-          <p className="text-base text-slate-700 leading-relaxed">
-            Contact the team to confirm service details and discuss a suitable arrangement for your
-            family.
-          </p>
+            );
+          })}
         </div>
       </div>
     </section>
